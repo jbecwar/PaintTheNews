@@ -1,4 +1,18 @@
 from bs4 import BeautifulSoup
+from db import selectHeadlines
+import html  # Add this import
+
+def updataeHeadlines(runtime):
+    headlines = selectHeadlines(runtime)
+    headlines_html = '<ul>'
+    for headline in headlines:
+        # Escape both the URL and the headline text
+        safe_url = html.escape(headline[3], quote=True)
+        safe_headline = html.escape(headline[2])
+        headlines_html += f'<li><a href="{safe_url}">{safe_headline}</a></li>'
+    headlines_html += '</ul>'
+    update_div_content('website/index.html', 'headlineList', headlines_html)
+    return
 
 def update_div_content(html_file, div_id, new_content, output_file=None):
     """
