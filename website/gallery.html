@@ -212,7 +212,7 @@
 </head>
 <body>
 <header id="siteHeader">
-    <h1><a href="index.html">Paint The News</a></h1>
+    <h1><a href="/">Paint The News</a></h1>
     <div class="brushstroke"></div>
     <p class="tagline">Past paintings</p>
 </header>
@@ -240,12 +240,20 @@
 </main>
 
 <footer>
-    <a href="index.html">Today's painting</a> · <a href="https://www.github.com/jbecwar/PaintTheNews">source</a>
+    <a href="/">Today's painting</a> · <a href="https://www.github.com/jbecwar/PaintTheNews">source</a>
 </footer>
 
 <script>
 (function () {
     'use strict';
+
+    // The address bar shows each painting's share page (old/<id>), not this page,
+    // so a copied link previews that painting; old/<id> forwards back here. Paths
+    // are therefore resolved against the site root captured at load, not the URL.
+    var siteRoot = new URL('.', location.href);
+    var pageExt = /\.html$/.test(location.pathname) ? '.html' : '';   // Cloudflare drops .html
+    function asset(path) { return new URL(path, siteRoot).href; }
+    function pageUrl(id) { return asset('old/' + id + pageExt); }
 
     var paintings = [];        // newest first
     var current = -1;
@@ -264,7 +272,7 @@
     function headlinesFor(id) {
         var day = id.slice(0, 8);
         if (!headlineCache[day]) {
-            headlineCache[day] = fetch('old/headlines/' + day + '.json')
+            headlineCache[day] = fetch(asset('old/headlines/' + day + '.json'))
                 .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
                 .catch(function () { delete headlineCache[day]; return {}; });
         }
@@ -294,14 +302,14 @@
     }
 
     function preload(i) {
-        if (i >= 0 && i < paintings.length) new Image().src = 'old/' + paintings[i].id + '.png';
+        if (i >= 0 && i < paintings.length) new Image().src = asset('old/' + paintings[i].id + '.png');
     }
 
     function show(i) {
         current = Math.max(0, Math.min(i, paintings.length - 1));
         var p = paintings[current];
 
-        el('paintingImage').src = 'old/' + p.id + '.png';
+        el('paintingImage').src = asset('old/' + p.id + '.png');
 
         el('paintedTime').textContent = formatTime(p.painted);
         el('headlineSource').textContent = p.source || 'unknown source';
@@ -312,13 +320,15 @@
         newerBtn.disabled = current === 0;
         olderBtn.disabled = current === paintings.length - 1;
 
-        if (location.hash.slice(1) !== p.id) history.replaceState(null, '', '#' + p.id);
+        if (location.href !== pageUrl(p.id)) history.replaceState(null, '', pageUrl(p.id));
         preload(current + 1);
         preload(current - 1);
     }
 
-    function indexFromHash() {
-        var id = location.hash.slice(1);
+    function indexFromUrl() {
+        // old/<id> once we've set it; gallery#<id> when arriving from a share page.
+        var m = location.pathname.match(/\/old\/(\d{14})(\.html)?$/);
+        var id = m ? m[1] : location.hash.slice(1);
         for (var i = 0; i < paintings.length; i++) if (paintings[i].id === id) return i;
         return 0;
     }
@@ -326,13 +336,13 @@
     function go(step) {
         var next = current + step;
         if (next >= 0 && next < paintings.length) {
-            history.pushState(null, '', '#' + paintings[next].id);
+            history.pushState(null, '', pageUrl(paintings[next].id));
             show(next);
         }
     }
 
-    // Share the painting's own page (old/<id>.html), which carries link-preview
-    // tags for that painting and forwards people to it here in the gallery.
+    // Share the painting's own page (old/<id>), which carries link-preview tags for
+    // that painting and forwards people to it here in the gallery.
     var shareBtn = el('share');
     var shareLabelTimer = null;
 
@@ -345,7 +355,7 @@
     shareBtn.addEventListener('click', function () {
         var p = paintings[current];
         if (!p) return;
-        var url = new URL('old/' + p.id + '.html', location.href).href;
+        var url = pageUrl(p.id);
         var title = 'Paint the News · ' + formatTime(p.painted);
         if (navigator.share) {
             navigator.share({ title: title, url: url }).catch(function () {});
@@ -369,17 +379,17 @@
     });
 
     window.addEventListener('popstate', function () {
-        if (paintings.length) show(indexFromHash());
+        if (paintings.length) show(indexFromUrl());
     });
 
-    fetch('old/gallery.json', { cache: 'no-cache' })
+    fetch(asset('old/gallery.json'), { cache: 'no-cache' })
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then(function (data) {
             paintings = data.paintings || [];
             if (!paintings.length) { el('message').textContent = 'No past paintings yet.'; return; }
             el('message').hidden = true;
             el('painting').hidden = false;
-            show(indexFromHash());
+            show(indexFromUrl());
         })
         .catch(function () {
             el('message').textContent = 'Sorry, the gallery could not be loaded.';
