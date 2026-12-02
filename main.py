@@ -28,6 +28,7 @@ from git import push
 from rss import getTitles
 from ai import genPrompt, stableDiffusion, stableVideoDiffusion,longStableDiffusionVideo, genMusic,combineVideoAndMusic
 from htmlHelper import updataeHeadlines
+from gallery import buildGallery
 
 db.initDb()
 now = datetime.now()
@@ -45,4 +46,5 @@ longStableDiffusionVideo("website/paint.png", "tmp/generated.mp4", 7)
 genMusic(prompt, "tmp/music.wav")
 combineVideoAndMusic("tmp/generated.mp4", "tmp/music.wav", "website/generated.mp4")
 updataeHeadlines(timestamp, feedName, generatedTime)
+buildGallery()
 push()

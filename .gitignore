@@ -174,5 +174,6 @@ paintthenews.session.sql
 logs/
 tmp/
 try/
-website/old
+# Archived paintings are published; their videos are too large to publish.
+website/old/*.mp4
 

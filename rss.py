@@ -2,8 +2,7 @@ import feedparser
 import db
 import random
 
-def getTitles(runtime):
-    feeds = [
+FEEDS = [
     ('The New York Times', 'https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml'),
     ('Yahoo News', 'https://news.yahoo.com/rss'),
     ('The Guardian', 'https://www.theguardian.com/world/rss'),
@@ -15,12 +14,13 @@ def getTitles(runtime):
     ('Fox News', 'https://www.foxnews.com/about/rss'),
     ('USA Today', 'https://www.usatoday.com/rss/'),
     ('Good News Network', 'https://www.goodnewsnetwork.org/category/news/feed/')
-    ]
-    
+]
+
+def getTitles(runtime):
     entityCount = 0
 
     while entityCount <1:
-        feedName, url = random.choice(feeds)
+        feedName, url = random.choice(FEEDS)
         print(f"Fetching RSS feed from: {feedName} ({url})")
         feed = feedparser.parse(url)
         entityCount = len(feed.entries)
