@@ -177,3 +177,6 @@ try/
 # Archived paintings are published; their videos are too large to publish.
 website/old/*.mp4
 
+# The database is published to the single-commit 'db' branch by git.py, not to main.
+paint_the_news.db
+
