@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Paint the News</title>
-<meta content="A painting of the news, made from 19 headlines from Yahoo News on December 02, 2026 at 09:00 AM." name="description"/>
+<meta content="A painting of the news, made from 19 headlines from Yahoo News on December 2, 2026 at 9:00 AM." name="description"/>
 <meta content="website" property="og:type"/>
 <meta content="Paint the News" property="og:site_name"/>
 <meta content="Paint the News" property="og:title"/>
-<meta content="A painting of the news, made from 19 headlines from Yahoo News on December 02, 2026 at 09:00 AM." property="og:description"/>
+<meta content="A painting of the news, made from 19 headlines from Yahoo News on December 2, 2026 at 9:00 AM." property="og:description"/>
 <meta content="https://paintthenews.com/" property="og:url"/>
 <meta content="https://paintthenews.com/paint.png?v=20261202090008" property="og:image"/>
 <meta content="1024" property="og:image:width"/>
@@ -16,194 +16,61 @@
 <meta content="Today's painting, generated from the news headlines" property="og:image:alt"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Paint the News" name="twitter:title"/>
-<meta content="A painting of the news, made from 19 headlines from Yahoo News on December 02, 2026 at 09:00 AM." name="twitter:description"/>
+<meta content="A painting of the news, made from 19 headlines from Yahoo News on December 2, 2026 at 9:00 AM." name="twitter:description"/>
 <meta content="https://paintthenews.com/paint.png?v=20261202090008" name="twitter:image"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Pacifico&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,700;1,800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
-<style>
-        body {
-            text-align: center;
-            background-color: #0a0a0a;
-            color: #e6e6e6;
-            font-family: 'Inter', Arial, sans-serif;
-            font-size: 16px;
-            line-height: 1.55;
-        }
-
-        footer {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            text-align: center;
-            color: #8a8a8a;
-            font-family: 'Inter', Arial, sans-serif;
-            font-size: 0.78rem;
-            padding: 0 0.6em 0.7em;
-            background: #141414;
-            border-top: 1px solid rgba(255, 255, 255, 0.14);
-            z-index: 10;
-        }
-
-        .footer-brushstroke {
-            width: 140px;
-            height: 4px;
-            margin: 0.8em auto 0.7em;
-            border-radius: 2px;
-            background: linear-gradient(90deg, transparent, #ff6b6b, #feca57, #48dbfb, transparent);
-            opacity: 0.6;
-        }
-
-        footer a {
-            color: #d0d0d0;
-            text-decoration: none;
-        }
-
-        footer a:hover {
-            color: #ffffff;
-            text-decoration: underline;
-        }
-
-        div#headlines {
-            color: #e6e6e6;
-            margin: 0 auto;
-            width: 100%;
-            text-align: center;
-            padding-top: 2.4em;
-        }
-
-        div#headlines .headline-lead {
-            font-family: 'Playfair Display', Georgia, serif;
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: #f5f5f5;
-            letter-spacing: 0.01em;
-            margin: 0 0 0.2em;
-        }
-
-        div#headlines .headline-lead #headlineSource {
-            font-family: 'Playfair Display', Georgia, serif;
-            font-weight: 800;
-            font-style: italic;
-            border-bottom: 2px solid #feca57;
-            padding-bottom: 1px;
-        }
-
-        div#headlineList {
-            font-size: 0.9rem;
-        }
-
-        ul {
-            list-style-type: none;
-            padding-top: 1.2em;
-            padding-bottom: 1em;
-            width: 64%;
-            margin: 0 auto;
-            padding-left: 0;
-        }
-
-        div#headlines a {
-            color: #d9d9d9;
-            text-decoration: none;
-            transition: color 0.15s ease;
-        }
-
-        div#headlines a:hover {
-            color: #ffffff;
-            text-decoration: underline;
-        }
-
-        li {
-            display: inline-block;
-            width: 100%;
-            margin: 0.75em 0;
-        }
-
-        header#siteHeader {
-            padding: 2.6em 0 0;
-        }
-
-        header#siteHeader h1 {
-            font-family: 'Pacifico', 'Brush Script MT', 'Segoe Script', cursive;
-            font-size: 3em;
-            font-weight: normal;
-            margin: 0;
-            padding-bottom: 0.3em;
-            background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3, #ff6b6b);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            color: transparent;
-            animation: paletteShimmer 10s linear infinite;
-        }
-
-        @keyframes paletteShimmer {
-            to { background-position: 200% center; }
-        }
-
-        .brushstroke {
-            width: 180px;
-            height: 5px;
-            margin: 1.1em auto;
-            border-radius: 3px;
-            background: linear-gradient(90deg, transparent, #ff6b6b, #feca57, #48dbfb, transparent);
-            opacity: 0.75;
-        }
-
-        .gallery-link {
-            margin: 0.5em 0 0;
-            padding-bottom: 6em;
-        }
-
-        .gallery-link a {
-            display: inline-block;
-            color: #e6e6e6;
-            font-weight: 600;
-            font-size: 0.95rem;
-            text-decoration: none;
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            border-radius: 6px;
-            padding: 0.5em 1.2em;
-            background: #1a1a1a;
-            transition: background 0.15s ease, border-color 0.15s ease;
-        }
-
-        .gallery-link a:hover {
-            background: #262626;
-            border-color: #feca57;
-        }
-
-        .tagline {
-            color: #8f8f8f;
-            font-family: 'Inter', Arial, sans-serif;
-            font-size: 0.78rem;
-            font-weight: 500;
-            letter-spacing: 0.32em;
-            text-transform: uppercase;
-            margin: 0 0 2em;
-        }
-    </style>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..800,0..100;1,9..144,400..700,0..100&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="site.css" rel="stylesheet"/>
 </head>
 <body>
-<header id="siteHeader">
-<h1>Paint The News</h1>
-<div class="brushstroke"></div>
-<p class="tagline">Where today's headlines become art</p>
-</header>
-<img alt="Paint the News" src="paint.png"/>
-<p></p>
-<video controls="" height="576" width="1024">
-<source src="generated.mp4" type="video/mp4"/>
-</video>
-<div id="headlines"><span class="headline-lead">Based on the following headlines from <span id="headlineSource">Yahoo News</span></span>
-<div id="headlineList"><ul><li><a href="https://www.yahoo.com/news/us/live/southern-california-storm-live-updates-los-angeles-braces-for-life-threatening-flash-floods-heavy-rains-and-winds-prompting-evacuation-warnings-150201295.html">Southern California storm unleashes 10 inches of rain in 24 hours as flood danger lingers</a></li><li><a href="https://finance.yahoo.com/markets/live/warren-buffett-dies-tributes-mourning-the-oracle-of-omaha-pour-in-from-greg-abel-tim-cook-and-others-131051908.html">'The greatest investor of all time': Tributes pour in for Warren Buffett</a></li><li><a href="https://autos.yahoo.com/safety-and-recalls/articles/ford-recalls-704-000-us-130515770.html">Ford recalls 704,000 SUVs for carbon monoxide leaks after 2 deaths</a></li><li><a href="https://finance.yahoo.com/markets/article/i-had-a-hard-time-believing-what-he-was-saying-lawmakers-are-dissatisfied-with-huangs-testimony-122624199.html">'Hard time believing what he was saying': Lawmakers dissatisfied by Huang testimony</a></li><li><a href="https://abcnews.com/Politics/transportation-secretary-duffy-testify-ground-stop-50b-funding/story?id=138536973">Duffy warns of more FAA outages without $50 billion air traffic control overhaul</a></li><li><a href="https://www.yahoo.com/news/world/articles/least-7-injured-fire-building-114658689.html">At least 7 migrants deported from the U.S. injured in Central African Republic fire</a></li><li><a href="https://www.nbcnews.com/news/us-news/christa-pikes-attorneys-seek-end-isolation-recovers-failed-execution-rcna612165">Tennessee agrees to move Christa Pike out of infirmary as she recovers, lawyer says</a></li><li><a href="https://finance.yahoo.com/markets/article/wall-street-just-got-a-december-start-thats-11-for-11-chart-of-the-day-110000228.html">Stocks had their worst November in years. History says bulls have the upper hand now.</a></li><li><a href="https://www.yahoo.com/news/us/articles/rubio-warns-russia-ukraine-war-111439778.html">Marco Rubio warns Ukraine war could spread in ways that are 'almost unimaginable'</a></li><li><a href="https://www.yahoo.com/news/world/articles/pope-condemns-israeli-settler-attacks-102842292.html">Pope condemns attacks on West Bank churches as racist and anti-Christian</a></li><li><a href="https://www.yahoo.com/news/politics/articles/israeli-opposition-leader-verge-forming-082420155.html">Israeli opposition leader on the verge of forming new government</a></li><li><a href="https://www.yahoo.com/news/world/articles/know-north-korean-leader-kims-130108253.html">3 key takeaways from North Korean leader Kim's first state visit to China</a></li><li><a href="https://www.bbc.com/news/articles/cqzjr0mk9g1do?xtor=AL-72-%5Bpartner%5D-%5Byahoo.north.america%5D-%5Bheadline%5D-%5Bnews%5D-%5Bbizdev%5D-%5Bisapi%5D">China tested a new space-based weapon, Pentagon says</a></li><li><a href="https://www.nbcnews.com/politics/2026-election/ohio-county-ballots-state-house-seat-david-fournier-edward-schimmel-rcna612274">Recount finds missing ballots that could change election result in Ohio state race</a></li><li><a href="https://sports.yahoo.com/mlb/article/mlb-lockout-with-baseball-officially-shut-down-heres-what-fans-need-to-know-045930863.html">MLB officially enters a lockout, putting the start of the 2027 season in jeopardy</a></li><li><a href="https://www.yahoo.com/news/us/articles/florida-set-21st-execution-ricardo-004707608.html">Florida carries out 21st execution in a record-setting year for the state</a></li><li><a href="https://www.cbsnews.com/news/rep-ayanna-pressley-transported-to-hospital-debilitating-head-pain/">Rep. Ayanna Pressley transported to hospital due to 'debilitating head pain'</a></li><li><a href="https://finance.yahoo.com/economy/article/americans-financial-outlook-for-2027-upbeat-but-overwhelmed-175842166.html">Americans expect to be better off financially in 2027. They're also overwhelmed.</a></li><li><a href="https://www.sfchronicle.com/entertainment/article/john-wayne-airport-name-22559372.php?utm_medium=referral&amp;utm_campaign=yahoo_syndication">Officials strip John Wayne's name from Calif. airport over past racist comments</a></li></ul></div>
+<div class="page">
+<header class="masthead">
+<div class="masthead-ears"><span>Since 2025</span><span>A new painting every three hours</span></div>
+<h1 class="wordmark"><a href="/"><span class="paint">Paint</span> <em>the</em> News</a></h1>
+<div class="dateline">
+<span id="generatedTimestamp">December 2, 2026 at 9:00 AM</span>
+<span>Headlines from <strong id="headlineSource">Yahoo News</strong></span>
+<a href="gallery.html">Past paintings</a>
 </div>
-<p class="gallery-link"><a href="gallery.html">Browse past paintings &rarr;</a></p>
-<footer>
-<div class="footer-brushstroke"></div>
-<span id="generatedTimestamp">December 02, 2026 at 09:00 AM</span> · <a href="gallery.html">past paintings</a> · <a href="https://www.github.com/jbecwar/PaintTheNews">source</a>
+</header>
+<main>
+<figure class="painting">
+<div class="frame">
+<div class="player">
+<video controls="" id="todayVideo" playsinline="" poster="paint.png" preload="none">
+<source src="generated.mp4" type="video/mp4"/>
+<img alt="Today's painting, generated from the news headlines listed below" src="paint.png"/>
+</video>
+<button class="play" hidden="" id="playButton" type="button"><svg aria-hidden="true" viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"></path></svg>Play with music</button>
+</div>
+</div>
+<figcaption class="caption"><strong>Today's painting</strong><span>Painted by AI from the headlines below</span></figcaption>
+</figure>
+<section class="sources">
+<div class="section-title"><h2>The headlines behind it</h2></div>
+<div class="headline-list" id="headlineList"><ul><li><a href="https://www.yahoo.com/news/us/live/southern-california-storm-live-updates-los-angeles-braces-for-life-threatening-flash-floods-heavy-rains-and-winds-prompting-evacuation-warnings-150201295.html">Southern California storm unleashes 10 inches of rain in 24 hours as flood danger lingers</a></li><li><a href="https://finance.yahoo.com/markets/live/warren-buffett-dies-tributes-mourning-the-oracle-of-omaha-pour-in-from-greg-abel-tim-cook-and-others-131051908.html">'The greatest investor of all time': Tributes pour in for Warren Buffett</a></li><li><a href="https://autos.yahoo.com/safety-and-recalls/articles/ford-recalls-704-000-us-130515770.html">Ford recalls 704,000 SUVs for carbon monoxide leaks after 2 deaths</a></li><li><a href="https://finance.yahoo.com/markets/article/i-had-a-hard-time-believing-what-he-was-saying-lawmakers-are-dissatisfied-with-huangs-testimony-122624199.html">'Hard time believing what he was saying': Lawmakers dissatisfied by Huang testimony</a></li><li><a href="https://abcnews.com/Politics/transportation-secretary-duffy-testify-ground-stop-50b-funding/story?id=138536973">Duffy warns of more FAA outages without $50 billion air traffic control overhaul</a></li><li><a href="https://www.yahoo.com/news/world/articles/least-7-injured-fire-building-114658689.html">At least 7 migrants deported from the U.S. injured in Central African Republic fire</a></li><li><a href="https://www.nbcnews.com/news/us-news/christa-pikes-attorneys-seek-end-isolation-recovers-failed-execution-rcna612165">Tennessee agrees to move Christa Pike out of infirmary as she recovers, lawyer says</a></li><li><a href="https://finance.yahoo.com/markets/article/wall-street-just-got-a-december-start-thats-11-for-11-chart-of-the-day-110000228.html">Stocks had their worst November in years. History says bulls have the upper hand now.</a></li><li><a href="https://www.yahoo.com/news/us/articles/rubio-warns-russia-ukraine-war-111439778.html">Marco Rubio warns Ukraine war could spread in ways that are 'almost unimaginable'</a></li><li><a href="https://www.yahoo.com/news/world/articles/pope-condemns-israeli-settler-attacks-102842292.html">Pope condemns attacks on West Bank churches as racist and anti-Christian</a></li><li><a href="https://www.yahoo.com/news/politics/articles/israeli-opposition-leader-verge-forming-082420155.html">Israeli opposition leader on the verge of forming new government</a></li><li><a href="https://www.yahoo.com/news/world/articles/know-north-korean-leader-kims-130108253.html">3 key takeaways from North Korean leader Kim's first state visit to China</a></li><li><a href="https://www.bbc.com/news/articles/cqzjr0mk9g1do?xtor=AL-72-%5Bpartner%5D-%5Byahoo.north.america%5D-%5Bheadline%5D-%5Bnews%5D-%5Bbizdev%5D-%5Bisapi%5D">China tested a new space-based weapon, Pentagon says</a></li><li><a href="https://www.nbcnews.com/politics/2026-election/ohio-county-ballots-state-house-seat-david-fournier-edward-schimmel-rcna612274">Recount finds missing ballots that could change election result in Ohio state race</a></li><li><a href="https://sports.yahoo.com/mlb/article/mlb-lockout-with-baseball-officially-shut-down-heres-what-fans-need-to-know-045930863.html">MLB officially enters a lockout, putting the start of the 2027 season in jeopardy</a></li><li><a href="https://www.yahoo.com/news/us/articles/florida-set-21st-execution-ricardo-004707608.html">Florida carries out 21st execution in a record-setting year for the state</a></li><li><a href="https://www.cbsnews.com/news/rep-ayanna-pressley-transported-to-hospital-debilitating-head-pain/">Rep. Ayanna Pressley transported to hospital due to 'debilitating head pain'</a></li><li><a href="https://finance.yahoo.com/economy/article/americans-financial-outlook-for-2027-upbeat-but-overwhelmed-175842166.html">Americans expect to be better off financially in 2027. They're also overwhelmed.</a></li><li><a href="https://www.sfchronicle.com/entertainment/article/john-wayne-airport-name-22559372.php?utm_medium=referral&amp;utm_campaign=yahoo_syndication">Officials strip John Wayne's name from Calif. airport over past racist comments</a></li></ul></div>
+</section>
+<p class="more"><a class="button" href="gallery.html">Browse past paintings &rarr;</a></p>
+</main>
+<footer class="site-footer">
+<span>Paint the News: an AI painting of the headlines, every three hours.</span>
+<a href="https://www.github.com/jbecwar/PaintTheNews">Source on GitHub</a>
 </footer>
+</div>
+<script>
+(function () {
+    // Without JavaScript the native controls stay; with it, one play button instead.
+    var video = document.getElementById('todayVideo');
+    var button = document.getElementById('playButton');
+    video.controls = false;
+    button.hidden = false;
+    button.addEventListener('click', function () {
+        video.controls = true;
+        video.play();
+    });
+    video.addEventListener('play', function () { button.hidden = true; video.controls = true; });
+})();
+</script>
 </body>
 </html>

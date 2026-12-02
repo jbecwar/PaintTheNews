@@ -33,7 +33,7 @@ from gallery import buildGallery
 db.initDb()
 now = datetime.now()
 timestamp = now.strftime('%Y%m%d%H%M%S')
-generatedTime = now.strftime('%B %d, %Y at %I:%M %p')
+generatedTime = f"{now:%B} {now.day}, {now.year} at {now.hour % 12 or 12}:{now:%M} {now:%p}"  # e.g. December 2, 2026 at 9:00 AM
 shutil.copy('website/paint.png', f'website/old/{timestamp}.png')
 shutil.copy('website/generated.mp4', f'website/old/{timestamp}.mp4')    
 
