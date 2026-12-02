@@ -6,7 +6,8 @@ the most recent run whose runtime is earlier than T, and its headlines are the
 headlines stored under that runtime.
 
 Output:
-  website/old/gallery.json             list of paintings, newest first
+  website/old/gallery.json             list of paintings, newest first, with their
+                                       star ratings once ratings are set up (ratings.py)
   website/old/headlines/<YYYYMMDD>.json  headlines for each painting, one file per day
   website/old/<T>.html                 share page for each painting (see sharePage)
 
@@ -28,6 +29,7 @@ import sqlite3
 from datetime import datetime
 from urllib.parse import urlparse
 
+from ratings import loadRatings
 from rss import FEEDS
 from siteConfig import SITE_NAME, SITE_URL
 
@@ -98,6 +100,7 @@ def collectPaintings(oldDir=OLD_DIR, dbPath=DB_PATH):
         run = runs.get(runtime, {'source': '', 'headlines': []})
         paintings.append({
             'id': stamp,
+            'runtime': runtime,
             'painted': isoTime(runtime) if runtime else None,
             'source': feedName(run['source']) if run['source'] else '',
             'headlines': run['headlines'],
@@ -175,14 +178,27 @@ def _writeIfChanged(path, data):
     return True
 
 
-def buildGallery(oldDir=OLD_DIR, dbPath=DB_PATH):
+def galleryIndex(paintings, ratings=None):
+    """The contents of gallery.json. With ratings ({runtime: (average, votes)}, see
+    ratings.py) the gallery shows stars, and rated paintings carry [average, votes]."""
+    index = []
+    for p in reversed(paintings):
+        entry = {key: p[key] for key in ('id', 'painted', 'source')}
+        if ratings and p['runtime'] in ratings:
+            average, votes = ratings[p['runtime']]
+            entry['rating'] = [round(average, 1), votes]
+        index.append(entry)
+    data = {'paintings': index}
+    if ratings is not None:
+        data['ratings'] = True
+    return data
+
+
+def buildGallery(oldDir=OLD_DIR, dbPath=DB_PATH, ratingsEnabled=False):
     paintings = collectPaintings(oldDir, dbPath)
 
-    index = [
-        {key: p[key] for key in ('id', 'painted', 'source')}
-        for p in reversed(paintings)
-    ]
-    _writeIfChanged(os.path.join(oldDir, 'gallery.json'), {'paintings': index})
+    ratings = loadRatings(dbPath) if ratingsEnabled else None
+    _writeIfChanged(os.path.join(oldDir, 'gallery.json'), galleryIndex(paintings, ratings))
 
     byDay = {}
     for p in paintings:
@@ -199,4 +215,5 @@ def buildGallery(oldDir=OLD_DIR, dbPath=DB_PATH):
 
 
 if __name__ == '__main__':
-    print(f'Gallery built with {buildGallery()} paintings.')
+    from ratings import syncRatings
+    print(f'Gallery built with {buildGallery(ratingsEnabled=syncRatings())} paintings.')

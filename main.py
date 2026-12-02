@@ -29,6 +29,7 @@ from rss import getTitles
 from ai import genPrompt, stableDiffusion, stableVideoDiffusion,longStableDiffusionVideo, genMusic,combineVideoAndMusic
 from htmlHelper import updataeHeadlines
 from gallery import buildGallery
+from ratings import syncRatings
 
 db.initDb()
 now = datetime.now()
@@ -45,6 +46,7 @@ stableDiffusion(prompt)
 longStableDiffusionVideo("website/paint.png", "tmp/generated.mp4", 7)
 genMusic(prompt, "tmp/music.wav")
 combineVideoAndMusic("tmp/generated.mp4", "tmp/music.wav", "website/generated.mp4")
-updataeHeadlines(timestamp, feedName, generatedTime)
-buildGallery()
+ratingsEnabled = syncRatings()
+updataeHeadlines(timestamp, feedName, generatedTime, ratingsEnabled)
+buildGallery(ratingsEnabled=ratingsEnabled)
 push()

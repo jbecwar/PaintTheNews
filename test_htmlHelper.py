@@ -7,7 +7,7 @@ import htmlHelper
 PAGE = '''<!DOCTYPE html>
 <html><head><meta charset="utf-8"/><title>T</title>
 <meta content="old" property="og:description"/>
-</head><body><div id="headlineSource">x</div></body></html>'''
+</head><body><div id="headlineSource">x</div><div class="rating" hidden="" id="rating"></div></body></html>'''
 
 
 class TestShareTags(unittest.TestCase):
@@ -40,6 +40,13 @@ class TestShareTags(unittest.TestCase):
         self.assertEqual(page.count('property="og:image"'), 1)
         self.assertIn('v=20261202120008', page)
         self.assertNotIn('v=20261202090008', page)
+
+
+    def test_rating_painting_is_set_and_removed(self):
+        htmlHelper.set_rating_painting(self.path, '20261202150030')
+        self.assertIn('data-painting="20261202150030"', self.read())
+        htmlHelper.set_rating_painting(self.path, None)
+        self.assertNotIn('data-painting', self.read())
 
 
 if __name__ == '__main__':

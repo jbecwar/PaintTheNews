@@ -4,7 +4,7 @@ from datetime import datetime
 import html  # Add this import
 from siteConfig import SITE_URL
 
-def updataeHeadlines(runtime, sourceName, generatedTime):
+def updataeHeadlines(runtime, sourceName, generatedTime, ratingsEnabled=False):
     headlines = selectHeadlines(runtime)
     headlines_html = '<ul>'
     for headline in headlines:
@@ -17,7 +17,27 @@ def updataeHeadlines(runtime, sourceName, generatedTime):
     update_div_content('website/index.html', 'headlineSource', sourceName)
     update_div_content('website/index.html', 'generatedTimestamp', generatedTime)
     update_share_tags('website/index.html', runtime, sourceName, generatedTime, len(headlines))
+    set_rating_painting('website/index.html', runtime if ratingsEnabled else None)
     return
+
+def set_rating_painting(html_file, painting):
+    """Tell the star widget (website/rating.js) which painting it rates.
+
+    With painting None the attribute is removed and the page shows no stars.
+    """
+    with open(html_file, 'r', encoding='utf-8') as file:
+        soup = BeautifulSoup(file.read(), 'html.parser')
+    tag = soup.find(id='rating')
+    if tag is None:
+        print("Element with ID 'rating' not found in the HTML file.")
+        return False
+    if painting:
+        tag['data-painting'] = painting
+    elif tag.has_attr('data-painting'):
+        del tag['data-painting']
+    with open(html_file, 'w', encoding='utf-8') as file:
+        file.write(str(soup))
+    return True
 
 def update_share_tags(html_file, runtime, sourceName, generatedTime, headlineCount):
     """Point the link-preview tags at the current painting.

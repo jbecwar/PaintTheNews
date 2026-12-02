@@ -191,6 +191,62 @@ a { color: inherit; }
 .play svg { width: 0.85em; height: 0.85em; fill: currentColor; }
 .play[hidden] { display: none; }
 
+/* ---- Star ratings (rating.js) ------------------------------------------ */
+
+.rating {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0.9rem;
+    margin-top: 0.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--hair);
+    font-size: 0.85rem;
+    color: var(--muted);
+    --star: #c98a00;
+    --star-empty: #d3cab7;
+}
+
+@media (prefers-color-scheme: dark) {
+    .rating { --star: #f0b429; --star-empty: #4d483f; }
+}
+
+.rating[hidden] { display: none; }
+
+.rating-label {
+    font: italic 500 1.05rem/1.3 var(--serif);
+    color: var(--ink);
+}
+
+.stars { display: inline-flex; }
+
+.stars button {
+    font: 400 1.6rem/1 var(--sans);
+    color: var(--star-empty);
+    background: none;
+    border: 0;
+    padding: 0.1rem 0.12rem;
+    cursor: pointer;
+    transition: color 0.1s ease, transform 0.1s ease;
+}
+
+.stars button.on { color: var(--star); }
+
+.stars button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-radius: 3px;
+}
+
+/* Hovering previews the rating: every star up to the pointer lights up. */
+@media (hover: hover) {
+    .stars:hover button { color: var(--star); }
+    .stars button:hover ~ button { color: var(--star-empty); }
+    .stars button:hover { transform: scale(1.15); }
+}
+
+.rating.saving .stars { opacity: 0.6; pointer-events: none; }
+
 /* ---- Headlines --------------------------------------------------------- */
 
 .sources {

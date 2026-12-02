@@ -90,6 +90,7 @@
 <img id="paintingImage" alt="Painting generated from the news headlines listed below"/>
 </div>
 <figcaption class="caption"><span>Headlines from <strong id="headlineSource"></strong></span><button class="button small" id="share" type="button">Share</button></figcaption>
+<div class="rating" hidden id="rating"></div>
 </figure>
 <section class="sources">
 <div class="section-title"><h2>The headlines behind it</h2></div>
@@ -103,6 +104,7 @@
 </footer>
 </div>
 
+<script src="rating.js"></script>
 <script>
 (function () {
     'use strict';
@@ -118,6 +120,7 @@
     var paintings = [];        // newest first
     var current = -1;
     var headlineCache = {};    // 'YYYYMMDD' -> Promise of {id: [[title, url], ...]}
+    var rating = null;         // star widget, when ratings are set up (see gallery.py)
 
     var el = function (id) { return document.getElementById(id); };
     var newerBtn = el('newer'), olderBtn = el('older');
@@ -174,6 +177,8 @@
         el('paintedTime').textContent = formatTime(p.painted);
         el('headlineSource').textContent = p.source || 'unknown source';
         el('headlineList').textContent = '';
+        // Ratings are keyed by the runtime that painted it; p.rating is [average, votes].
+        if (rating) rating.show(p.painted ? p.painted.replace(/\D/g, '') : null, p.rating || null);
         headlinesFor(p.id).then(function (list) { renderHeadlines(p.id, list); });
 
         el('position').textContent = (current + 1) + ' of ' + paintings.length;
@@ -246,6 +251,7 @@
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then(function (data) {
             paintings = data.paintings || [];
+            if (data.ratings && window.PaintRating) rating = PaintRating.create(el('rating'));
             if (!paintings.length) { el('message').textContent = 'No past paintings yet.'; return; }
             el('message').hidden = true;
             el('painting').hidden = false;

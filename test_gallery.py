@@ -88,6 +88,26 @@ class TestGallery(unittest.TestCase):
         self.assertIn('A &amp; B', page)
         self.assertIn('9:00 PM', page)
 
+    def test_gallery_index_without_ratings_has_no_stars(self):
+        self.touch('20261130210000.png')
+        data = gallery.galleryIndex(gallery.collectPaintings(self.oldDir, self.dbPath))
+        self.assertNotIn('ratings', data)
+        self.assertNotIn('rating', data['paintings'][0])
+
+    def test_build_bakes_in_ratings_by_runtime(self):
+        import ratings
+        self.touch('20261130210000.png')   # painted by the 20261101000000 run
+        self.touch('20261201000000.png')   # painted by the 20261130210000 run
+        ratings.saveRatings([{'painting': '20261101000000', 'votes': 3, 'average': 4.333}], self.dbPath)
+        gallery.buildGallery(self.oldDir, self.dbPath, ratingsEnabled=True)
+        with open(os.path.join(self.oldDir, 'gallery.json')) as f:
+            data = json.load(f)
+        self.assertTrue(data['ratings'])
+        newest, oldest = data['paintings']
+        self.assertNotIn('rating', newest)
+        self.assertEqual(oldest['rating'], [4.3, 3])
+        self.assertNotIn('runtime', oldest)
+
     def test_unchanged_files_are_not_rewritten(self):
         self.touch('20261130210000.png')
         gallery.buildGallery(self.oldDir, self.dbPath)

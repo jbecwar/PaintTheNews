@@ -180,3 +180,6 @@ website/old/*.mp4
 # The database is published to the single-commit 'db' branch by git.py, not to main.
 paint_the_news.db
 
+
+# Local state from `wrangler pages dev` / `wrangler d1 --local`.
+.wrangler/

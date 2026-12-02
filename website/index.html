@@ -52,6 +52,7 @@
 </div>
 </div>
 <figcaption class="caption"><strong>Today's painting</strong><span>Painted by AI from the headlines below</span></figcaption>
+<div class="rating" hidden="" id="rating"></div>
 </figure>
 <section class="sources">
 <div class="section-title"><h2>The headlines behind it</h2></div>
@@ -76,6 +77,15 @@
         video.play();
     });
     video.addEventListener('play', function () { button.hidden = true; video.controls = true; });
+})();
+</script>
+<script src="rating.js"></script>
+<script>
+(function () {
+    // data-painting is set by htmlHelper.py once ratings are set up.
+    var el = document.getElementById('rating');
+    var painting = el.getAttribute('data-painting');
+    if (painting && window.PaintRating) PaintRating.create(el).show(painting, null, { live: true });
 })();
 </script>
 </body>

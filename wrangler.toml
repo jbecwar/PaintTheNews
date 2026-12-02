@@ -1,0 +1,11 @@
+# Cloudflare Pages settings for paintthenews (deployed from main by the Git integration).
+# This file is the source of truth for the project's bindings; the dashboard shows them read-only.
+name = "paintthenews"
+pages_build_output_dir = "website"
+compatibility_date = "2025-02-12"
+
+# Visitors' star ratings, used by website/_worker.js. Schema and sync: ratings.py.
+[[d1_databases]]
+binding = "RATINGS_DB"
+database_name = "paintthenews"
+database_id = "08035aea-5f6b-4fd6-a990-92e272feb3a6"
