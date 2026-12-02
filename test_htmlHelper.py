@@ -7,7 +7,9 @@ import htmlHelper
 PAGE = '''<!DOCTYPE html>
 <html><head><meta charset="utf-8"/><title>T</title>
 <meta content="old" property="og:description"/>
-</head><body><div id="headlineSource">x</div><div class="rating" hidden="" id="rating"></div></body></html>'''
+</head><body><div id="headlineSource">x</div><div class="rating" hidden="" id="rating"></div>
+<video poster="paint.png"><source src="generated.mp4" type="video/mp4"/><img alt="" src="paint.png"/></video>
+<img alt="logo" src="icon-192.png"/></body></html>'''
 
 
 class TestShareTags(unittest.TestCase):
@@ -47,6 +49,16 @@ class TestShareTags(unittest.TestCase):
         self.assertIn('data-painting="20261202150030"', self.read())
         htmlHelper.set_rating_painting(self.path, None)
         self.assertNotIn('data-painting', self.read())
+
+    def test_asset_versions_change_each_run(self):
+        for runtime in ('20261202090008', '20261202120008'):
+            htmlHelper.set_asset_versions(self.path, runtime)
+        page = self.read()
+        self.assertIn('poster="paint.png?v=20261202120008"', page)
+        self.assertIn('src="generated.mp4?v=20261202120008"', page)
+        self.assertIn('src="paint.png?v=20261202120008"', page)
+        self.assertNotIn('20261202090008', page)
+        self.assertIn('src="icon-192.png"', page)
 
 
 if __name__ == '__main__':

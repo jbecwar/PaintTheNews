@@ -1,0 +1,20 @@
+# Cloudflare Pages response headers (static files only; /api/* is _worker.js).
+
+# Pages: always check for a new version, so a new painting shows up right away.
+/
+  Cache-Control: no-cache
+/*.html
+  Cache-Control: no-cache
+
+# Today's painting and video keep the same name every run. index.html links them
+# with ?v=<runtime>, so each run is a new URL; the bare name must still revalidate.
+/paint.png
+  Cache-Control: no-cache
+/generated.mp4
+  Cache-Control: no-cache
+
+# Archived paintings never change once written: cache them for a year.
+/old/*.png
+  Cache-Control: public, max-age=31536000, immutable
+/old/*.mp4
+  Cache-Control: public, max-age=31536000, immutable

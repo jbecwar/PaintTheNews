@@ -213,6 +213,9 @@ a { color: inherit; }
 
 .rating[hidden] { display: none; }
 
+/* On the home page the stars sit right under the painting, with no rule. */
+.frame + .rating { border-top: 0; padding-top: 0; }
+
 .rating-label {
     font: italic 500 1.05rem/1.3 var(--serif);
     color: var(--ink);

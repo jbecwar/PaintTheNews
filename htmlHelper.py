@@ -18,7 +18,25 @@ def updataeHeadlines(runtime, sourceName, generatedTime, ratingsEnabled=False):
     update_div_content('website/index.html', 'generatedTimestamp', generatedTime)
     update_share_tags('website/index.html', runtime, sourceName, generatedTime, len(headlines))
     set_rating_painting('website/index.html', runtime if ratingsEnabled else None)
+    set_asset_versions('website/index.html', runtime)
     return
+
+def set_asset_versions(html_file, runtime):
+    """Give today's painting and video a URL that changes with each run.
+
+    paint.png and generated.mp4 keep the same name every run, so a browser that
+    cached the last one could keep showing it. With ?v=<runtime> on the end, each
+    new painting is a new URL and is always fetched fresh (see website/_headers).
+    """
+    with open(html_file, 'r', encoding='utf-8') as file:
+        soup = BeautifulSoup(file.read(), 'html.parser')
+    for tag, attr in (('video', 'poster'), ('source', 'src'), ('img', 'src')):
+        for el in soup.find_all(tag):
+            path = el.get(attr, '').split('?')[0]
+            if path in ('paint.png', 'generated.mp4'):
+                el[attr] = f'{path}?v={runtime}'
+    with open(html_file, 'w', encoding='utf-8') as file:
+        file.write(str(soup))
 
 def set_rating_painting(html_file, painting):
     """Tell the star widget (website/rating.js) which painting it rates.
