@@ -2,6 +2,7 @@ from bs4 import BeautifulSoup
 from db import selectHeadlines
 from datetime import datetime
 import html  # Add this import
+from siteConfig import SITE_URL
 
 def updataeHeadlines(runtime, sourceName, generatedTime):
     headlines = selectHeadlines(runtime)
@@ -15,7 +16,41 @@ def updataeHeadlines(runtime, sourceName, generatedTime):
     update_div_content('website/index.html', 'headlineList', headlines_html)
     update_div_content('website/index.html', 'headlineSource', sourceName)
     update_div_content('website/index.html', 'generatedTimestamp', generatedTime)
+    update_share_tags('website/index.html', runtime, sourceName, generatedTime, len(headlines))
     return
+
+def update_share_tags(html_file, runtime, sourceName, generatedTime, headlineCount):
+    """Point the link-preview tags at the current painting.
+
+    The image URL carries the runtime so that sites which cache previews by URL
+    (Facebook, Slack, iMessage...) fetch the new painting instead of an old copy.
+    """
+    description = f'A painting of the news, made from {headlineCount} headlines from {sourceName} on {generatedTime}.'
+    image = f'{SITE_URL}/paint.png?v={runtime}'
+    update_meta_tags(html_file, {
+        'description': description,
+        'og:description': description,
+        'twitter:description': description,
+        'og:image': image,
+        'twitter:image': image,
+    })
+
+def update_meta_tags(html_file, values):
+    """Set <meta> tag contents in the page head, adding tags that are missing.
+
+    Keys starting with 'og:' are matched on the property attribute, others on name.
+    """
+    with open(html_file, 'r', encoding='utf-8') as file:
+        soup = BeautifulSoup(file.read(), 'html.parser')
+    for key, content in values.items():
+        attr = 'property' if key.startswith('og:') else 'name'
+        tag = soup.find('meta', attrs={attr: key})
+        if tag is None:
+            tag = soup.new_tag('meta', attrs={attr: key})
+            soup.head.append(tag)
+        tag['content'] = content
+    with open(html_file, 'w', encoding='utf-8') as file:
+        file.write(str(soup))
 
 def update_div_content(html_file, div_id, new_content, output_file=None):
     """

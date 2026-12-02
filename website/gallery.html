@@ -4,6 +4,16 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Past Paintings · Paint the News</title>
+<meta name="description" content="Browse every past painting from Paint the News, each made from the news headlines of its day."/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Paint the News"/>
+<meta property="og:title" content="Past Paintings · Paint the News"/>
+<meta property="og:description" content="Browse every past painting from Paint the News, each made from the news headlines of its day."/>
+<meta property="og:url" content="https://paintthenews.com/gallery"/>
+<meta property="og:image" content="https://paintthenews.com/paint.png"/>
+<meta property="og:image:width" content="1024"/>
+<meta property="og:image:height" content="576"/>
+<meta name="twitter:card" content="summary_large_image"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,700;1,800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
@@ -96,13 +106,35 @@
         min-width: 7em;
     }
 
+    .painting-title {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.4em 0.9em;
+        margin: 0 0 0.8em;
+    }
+
     #paintedTime {
         font-family: 'Playfair Display', Georgia, serif;
         font-size: 1.5rem;
         font-weight: 600;
         color: #f5f5f5;
-        margin: 0 0 0.8em;
+        margin: 0;
     }
+
+    #share {
+        font: 600 0.8rem 'Inter', Arial, sans-serif;
+        color: #e6e6e6;
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 6px;
+        padding: 0.35em 0.9em;
+        cursor: pointer;
+        transition: border-color 0.15s ease;
+    }
+
+    #share:hover { border-color: #feca57; }
 
     .frame {
         max-width: 1024px;
@@ -194,7 +226,10 @@
 <p id="message">Loading paintings&hellip;</p>
 
 <main id="painting" hidden>
-    <p id="paintedTime"></p>
+    <div class="painting-title">
+        <p id="paintedTime"></p>
+        <button id="share" type="button">Share</button>
+    </div>
     <div class="frame">
         <img id="paintingImage" alt="Painting generated from the news headlines listed below"/>
     </div>
@@ -295,6 +330,33 @@
             show(next);
         }
     }
+
+    // Share the painting's own page (old/<id>.html), which carries link-preview
+    // tags for that painting and forwards people to it here in the gallery.
+    var shareBtn = el('share');
+    var shareLabelTimer = null;
+
+    function flashShareLabel(text) {
+        shareBtn.textContent = text;
+        clearTimeout(shareLabelTimer);
+        shareLabelTimer = setTimeout(function () { shareBtn.textContent = 'Share'; }, 2000);
+    }
+
+    shareBtn.addEventListener('click', function () {
+        var p = paintings[current];
+        if (!p) return;
+        var url = new URL('old/' + p.id + '.html', location.href).href;
+        var title = 'Paint the News · ' + formatTime(p.painted);
+        if (navigator.share) {
+            navigator.share({ title: title, url: url }).catch(function () {});
+        } else if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(url).then(
+                function () { flashShareLabel('Link copied'); },
+                function () { window.prompt('Copy this link:', url); });
+        } else {
+            window.prompt('Copy this link:', url);
+        }
+    });
 
     newerBtn.addEventListener('click', function () { go(-1); });
     olderBtn.addEventListener('click', function () { go(1); });

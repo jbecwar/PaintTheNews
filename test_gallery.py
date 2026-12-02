@@ -67,6 +67,27 @@ class TestGallery(unittest.TestCase):
         with open(os.path.join(self.oldDir, 'headlines', '20261201.json')) as f:
             self.assertEqual(json.load(f)['20261201000000'], [['Reddit 1', 'https://r1']])
 
+    def test_build_writes_a_share_page_per_painting(self):
+        self.touch('20261130210000.png')
+        gallery.buildGallery(self.oldDir, self.dbPath)
+        with open(os.path.join(self.oldDir, '20261130210000.html'), encoding='utf-8') as f:
+            page = f.read()
+        self.assertIn('<meta property="og:image" content="https://paintthenews.com/old/20261130210000.png"/>', page)
+        self.assertIn('<meta property="og:url" content="https://paintthenews.com/old/20261130210000"/>', page)
+        self.assertIn('Paint the News · November 1, 2026 at 12:00 AM', page)
+        self.assertIn('2 headlines from Yahoo News', page)
+        self.assertIn('location.replace("../gallery.html#20261130210000")', page)
+
+    def test_share_page_escapes_headlines(self):
+        page = gallery.sharePage({
+            'id': '20261201000000', 'painted': '2026-11-30T21:00:00', 'source': 'A & B',
+            'headlines': [['"Quotes" <script>alert(1)</script>', 'https://x']],
+        })
+        self.assertNotIn('<script>alert', page)
+        self.assertIn('&lt;script&gt;', page)
+        self.assertIn('A &amp; B', page)
+        self.assertIn('9:00 PM', page)
+
     def test_unchanged_files_are_not_rewritten(self):
         self.touch('20261130210000.png')
         gallery.buildGallery(self.oldDir, self.dbPath)
