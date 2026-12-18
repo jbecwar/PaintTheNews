@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced Wars — Browser Edition</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>ADVANCED WARS <span>browser edition</span></h1>
+    <div id="controls">
+      <label>seed <input id="seed" placeholder="optional" size="8"></label>
+      <button id="newgame">New Game</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="mapwrap">
+      <canvas id="map"></canvas>
+      <div id="tooltip" class="hidden"></div>
+      <div id="overlay" class="hidden"><div id="overlaytext"></div></div>
+      <div id="hint"></div>
+    </div>
+
+    <aside id="sidebar">
+      <section class="panel" id="statuspanel">
+        <div>Turn <b id="turn">1</b> — <span id="phase">Your turn</span></div>
+        <div>Funds: <b id="funds" class="money">$3000</b> <span class="dim">(+<span id="income">$4000</span>/turn)</span></div>
+      </section>
+
+      <section class="panel" id="unitcard">
+        <div class="uc-head">
+          <canvas class="uc-icon" width="24" height="24"></canvas>
+          <span class="uc-name">Infantry <em>#1</em></span>
+          <span class="uc-status ready">ready</span>
+        </div>
+        <div class="hpbar"><div class="hpfill" style="width:100%"></div><span>100/100</span></div>
+        <div class="uc-meta"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Actions</h2>
+        <div class="btnrow">
+          <button id="btn-capture" disabled>Capture</button>
+          <button id="btn-wait" disabled>Wait</button>
+          <button id="btn-end">End Turn <kbd>E</kbd></button>
+        </div>
+        <p class="dim small">Click your unit to select it, then click a highlighted tile to move or a red-ringed enemy to attack. Right-click / Esc deselects.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Build at HQ</h2>
+        <div id="buildbtns"></div>
+      </section>
+
+      <section class="panel grow">
+        <h2>Battle log</h2>
+        <div id="log"></div>
+      </section>
+    </aside>
+  </main>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

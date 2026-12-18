@@ -1,0 +1,16 @@
+{
+  "name": "advanced-wars",
+  "version": "1.1.0",
+  "description": "An Advance Wars-style turn-based wargame — browser (HTML5 canvas) + console (Node.js), zero dependencies",
+  "main": "aw.js",
+  "bin": { "aw": "./aw.js" },
+  "scripts": {
+    "start": "node aw.js",
+    "browser": "echo Open browser/index.html in a browser to play",
+    "test": "node test.js && node test-browser.js && node test-browser-dom.js",
+    "test:console": "node test.js",
+    "test:browser": "node test-browser.js",
+    "test:dom": "node test-browser-dom.js"
+  },
+  "license": "MIT"
+}
